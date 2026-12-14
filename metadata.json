@@ -1,0 +1,6 @@
+{
+  "name": "Tríptico Digital — Quórum de Élderes Barrio La Cisterna",
+  "description": "Tríptico digital interactivo, mazo de Preguntas sin Filtro y tarjeta de presentación digital para Puertas Abiertas del Quórum de Élderes del Barrio La Cisterna.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

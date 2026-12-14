@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cinzel Variable", "Cinzel", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-navy-950: #071224;
+  --color-navy-900: #0A192F;
+  --color-navy-850: #0F2342;
+  --color-navy-800: #132C50;
+  --color-navy-700: #1B3B68;
+  --color-gold-600: #B89124;
+  --color-gold-500: #D4AF37;
+  --color-gold-400: #E5C158;
+  --color-gold-300: #F3D98B;
+  --color-ivory: #F8FAFC;
+  --color-mist: #CBD5E1;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #0A192F;
+    color: #F8FAFC;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Editorial gold text sheen */
+.gold-text-gradient {
+  background: linear-gradient(135deg, #F5DF98 0%, #E5C158 42%, #C99E2C 75%, #F2D67F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle ceremonial paper/midnight background depth */
+.ceremonial-backdrop {
+  background-color: #0A192F;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212, 175, 55, 0.09), transparent 70%),
+    radial-gradient(ellipse 60% 45% at 100% 35%, rgba(27, 59, 104, 0.35), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 0% 75%, rgba(19, 44, 80, 0.4), transparent 65%);
+}
+
+/* 3D Perspective & Preservation utilities */
+.perspective-1800 {
+  perspective: 1800px;
+}
+
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Realistic fold crease shading for the 3D triptych panels */
+.crease-shadow-left {
+  background: linear-gradient(90deg, rgba(4, 10, 22, 0.35) 0%, rgba(4, 10, 22, 0.06) 16%, transparent 35%);
+}
+
+.crease-shadow-right {
+  background: linear-gradient(270deg, rgba(4, 10, 22, 0.35) 0%, rgba(4, 10, 22, 0.06) 16%, transparent 35%);
+}
+
+/* Subtle gold metallic sheen sweep on interactive hover */
+.gold-shimmer-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.gold-shimmer-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(243, 217, 139, 0.08) 45%,
+    rgba(243, 217, 139, 0.14) 50%,
+    rgba(243, 217, 139, 0.05) 55%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.gold-shimmer-surface:hover::after {
+  transform: translateX(120%);
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
