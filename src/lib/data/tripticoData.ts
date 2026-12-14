@@ -46,7 +46,8 @@ export const NAV_ANCHORS: NavAnchor[] = [
   { id: 'pilares', shortLabel: '4 Pilares', fullLabel: '2. Nuestros 4 Pilares' },
   { id: 'ministracion', shortLabel: 'Ministración', fullLabel: '3. Ministración y Templo' },
   { id: 'preguntas', shortLabel: 'Preguntas', fullLabel: '4. Preguntas sin Filtro' },
-  { id: 'visitanos', shortLabel: 'Visítanos', fullLabel: '5. Visítanos' },
+  { id: 'mito-realidad', shortLabel: 'Mito o Realidad', fullLabel: '5. Mito o Realidad' },
+  { id: 'visitanos', shortLabel: 'Visítanos', fullLabel: '6. Visítanos' },
 ];
 
 export const PILLARS: PillarItem[] = [
@@ -105,7 +106,7 @@ export const MINISTRY_BLOCKS: MinistryBlock[] = [
 ];
 
 export const QUESTION_CATEGORIES: { id: QuestionCategory; label: string }[] = [
-  { id: 'todas', label: 'Todas (12)' },
+  { id: 'todas', label: 'Todas (18)' },
   { id: 'quorum', label: 'Quórum y Liderazgo' },
   { id: 'sacerdocio', label: 'Sacerdocio y Fe' },
   { id: 'templo', label: 'Templo y Familias' },
@@ -208,6 +209,54 @@ export const UNFILTERED_QUESTIONS: QuestionCard[] = [
       'Creemos que servir al prójimo es servir a Jesucristo. En La Cisterna buscamos ser manos útiles ante necesidades cotidianas, catástrofes o emergencias familiares.',
     category: 'servicio',
     categoryLabel: 'Comunidad y Servicio',
+  },
+  {
+    id				: 13,
+    question		: '¿Qué es la ministración?',
+    answer			:
+      'Es cuidar y apoyar a las personas uno a uno, tal como lo haría Jesucristo. Nos organizamos en parejas para visitar, escuchar y brindar amistad genuina y ayuda práctica a cada familia del barrio.',
+    category		: 'servicio',
+    categoryLabel	: 'Comunidad y Servicio',
+  },
+  {
+    id				: 14,
+    question		: '¿Qué es el templo?',
+    answer			:
+      'Es la Casa del Señor, un lugar sagrado de paz y adoración distinto a nuestras capillas dominicales, donde las familias hacen promesas solemnes con Dios y se unen por la eternidad.',
+    category		: 'templo',
+    categoryLabel	: 'Templo y Familias',
+  },
+  {
+    id				: 15,
+    question		: '¿Qué es el Sacerdocio Menor?',
+    answer			:
+      'Es el Sacerdocio Aarónico, un sacerdocio preparatorio que reciben los jóvenes desde los 11 años para servir, bendecir y repartir la Santa Cena y ayudar en las necesidades de la congregación.',
+    category		: 'sacerdocio',
+    categoryLabel	: 'Sacerdocio y Fe',
+  },
+  {
+    id				: 16,
+    question		: '¿Qué es el Sacerdocio Mayor?',
+    answer			:
+      'Es el Sacerdocio de Melquisedec, que reciben los hombres adultos desde los 18 años para dirigir la obra espiritual de la Iglesia, dar bendiciones de salud y consuelo y realizar las ordenanzas del templo.',
+    category		: 'sacerdocio',
+    categoryLabel	: 'Sacerdocio y Fe',
+  },
+  {
+    id				: 17,
+    question		: '¿Qué son las ordenanzas del sacerdocio?',
+    answer			:
+      'Son ceremonias sagradas realizadas con la autoridad de Dios, como el bautismo, la confirmación, la Santa Cena, las bendiciones de salud y el matrimonio eterno en el templo.',
+    category		: 'sacerdocio',
+    categoryLabel	: 'Sacerdocio y Fe',
+  },
+  {
+    id				: 18,
+    question		: '¿Qué es un profeta?',
+    answer			:
+      'Es un hombre llamado y autorizado por Dios para recibir revelación, enseñar Su voluntad, testificar de Jesucristo y guiar a toda la Iglesia y al mundo en nuestros días.',
+    category		: 'sacerdocio',
+    categoryLabel	: 'Sacerdocio y Fe',
   },
 ];
 

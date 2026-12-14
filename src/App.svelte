@@ -2,6 +2,7 @@
   import { MAPS_URL, NAV_ANCHORS } from './lib/data/tripticoData';
   import GoldIcon from './lib/components/GoldIcon.svelte';
   import InvitationSection from './lib/components/InvitationSection.svelte';
+  import MitoRealidadGame from './lib/components/MitoRealidadGame.svelte';
   import QuestionsDeck from './lib/components/QuestionsDeck.svelte';
   import Triptych3DViewer from './lib/components/Triptych3DViewer.svelte';
   import TriptychSections from './lib/components/TriptychSections.svelte';
@@ -192,7 +193,12 @@
       <QuestionsDeck />
     </div>
 
-    <!-- SECTION 5: INVITACIÓN, UBICACIÓN Y TARJETA DE PRESENTACIÓN DIGITAL -->
+    <!-- SECTION 5: JUEGO INTERACTIVO "MITO O REALIDAD" -->
+    <div class="border-b border-[#D4AF37]/15 py-20 sm:py-28">
+      <MitoRealidadGame onNotify={showToast} />
+    </div>
+
+    <!-- SECTION 6: INVITACIÓN, UBICACIÓN Y TARJETA DE PRESENTACIÓN DIGITAL -->
     <div class="pt-20 sm:pt-28">
       <InvitationSection onNotify={showToast} />
     </div>

@@ -83,7 +83,7 @@
   <div class="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
     <div>
       <p class="text-xs font-medium tracking-[0.2em] text-[#E5C158]/90 uppercase">
-        Tarjetas Interactivas · 12 Preguntas Reales
+        Tarjetas Interactivas · {UNFILTERED_QUESTIONS.length} Preguntas Reales
       </p>
       <h2 class="mt-1 font-display text-3xl font-semibold tracking-wide text-[#E5C158] sm:text-4xl">
         Preguntas sin Filtro
@@ -122,7 +122,7 @@
           : 'text-[#CBD5E1] hover:text-[#F8FAFC]'}"
       >
         <GoldIcon name="grid" class="h-4 w-4" />
-        <span>Explorar las 12</span>
+        <span>Explorar las {UNFILTERED_QUESTIONS.length}</span>
       </button>
     </div>
   </div>
@@ -269,7 +269,7 @@
       </div>
     </div>
   {:else}
-    <!-- FILTERABLE EXPLORE-ALL 12 CARDS GRID -->
+    <!-- FILTERABLE EXPLORE-ALL CARDS GRID -->
     <div>
       <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div

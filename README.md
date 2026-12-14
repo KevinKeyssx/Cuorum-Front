@@ -29,7 +29,8 @@ Permite a visitantes y vecinos explorar de forma visual e interactiva qué es el
 
 - **Visor 3D del Tríptico Plegable**: alterna entre vistas *Cerrado*, *En abanico* y *Abierto*, gira entre anverso y reverso, e incluye visor ampliado (lightbox).
 - **Secciones del Tríptico**: navegación fluida por las tres caras principales (*Qué es el Quórum*, *Nuestros 4 Pilares* y *Ministración y Templo*).
-- **Mazo Interactivo "Preguntas sin Filtro"**: 12 preguntas frecuentes organizadas por categorías (*Quórum y Liderazgo*, *Sacerdocio y Fe*, *Templo y Familias*, *Comunidad y Servicio*).
+- **Mazo Interactivo "Preguntas sin Filtro"**: 18 preguntas frecuentes organizadas por categorías (*Quórum y Liderazgo*, *Sacerdocio y Fe*, *Templo y Familias*, *Comunidad y Servicio*).
+- **Juego Interactivo "Mito o Realidad"**: 12 afirmaciones con filtro por categoría, modo aleatorio, racha de aciertos, explicación inmediata, repaso final y botón para compartir puntaje.
 - **Invitación Dominical y Acciones Rápidas**:
   - Enlace directo a la ubicación en **Google Maps**.
   - Descarga de recordatorio de calendario dominical (`.ics`).
@@ -76,10 +77,12 @@ El proyecto fue construido sin router ni librerías pesadas para ofrecer una car
 │   │   │   ├── FiligreeFrame.svelte
 │   │   │   ├── GoldIcon.svelte
 │   │   │   ├── InvitationSection.svelte
+│   │   │   ├── MitoRealidadGame.svelte
 │   │   │   ├── QuestionsDeck.svelte
 │   │   │   ├── Triptych3DViewer.svelte
 │   │   │   └── TriptychSections.svelte
 │   │   ├── data/
+│   │   │   ├── mitoRealidadData.ts
 │   │   │   └── tripticoData.ts
 │   │   └── utils/
 │   │       └── actions.ts
