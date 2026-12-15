@@ -33,6 +33,11 @@ export interface NavAnchor {
   fullLabel: string;
 }
 
+export const BRAND_ASSETS = {
+  logo		: '/assets/logo/logo.avif',
+  favicon	: '/assets/logo/favicon.avif',
+} as const;
+
 export const ARTWORK_ASSETS = {
   frontExterior: '/assets/triptico/exterior.avif',
   insideInterior: '/assets/triptico/interior.avif',
