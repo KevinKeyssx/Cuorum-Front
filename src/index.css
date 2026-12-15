@@ -105,6 +105,110 @@
   transform: translateX(120%);
 }
 
+/* Closed triptych inviting bounce & backlights */
+@keyframes triptych-invite-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  18% {
+    transform: translateY(-14px);
+  }
+  32% {
+    transform: translateY(0);
+  }
+  44% {
+    transform: translateY(-7px);
+  }
+  58% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes triptych-shadow-sync {
+  0%, 100% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 0.85;
+  }
+  18% {
+    transform: translateX(-50%) scaleX(0.84);
+    opacity: 0.5;
+  }
+  32% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 0.85;
+  }
+  44% {
+    transform: translateX(-50%) scaleX(0.92);
+    opacity: 0.68;
+  }
+  58% {
+    transform: translateX(-50%) scaleX(1);
+    opacity: 0.85;
+  }
+}
+
+@keyframes triptych-aura-pulse {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+@keyframes triptych-rays-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.triptych-closed-bounce {
+  animation: triptych-invite-bounce 2.6s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+.triptych-closed-bounce:hover {
+  animation-play-state: paused;
+}
+
+.triptych-closed-shadow {
+  animation: triptych-shadow-sync 2.6s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+
+.triptych-aura-pulse {
+  animation: triptych-aura-pulse 2.4s ease-in-out infinite;
+}
+
+.triptych-rays-spin {
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 14deg,
+    rgba(245, 223, 152, 0.72) 24deg,
+    transparent 36deg 58deg,
+    rgba(212, 175, 55, 0.64) 68deg,
+    transparent 80deg 104deg,
+    rgba(245, 223, 152, 0.72) 114deg,
+    transparent 126deg 148deg,
+    rgba(212, 175, 55, 0.64) 158deg,
+    transparent 170deg 194deg,
+    rgba(245, 223, 152, 0.72) 204deg,
+    transparent 216deg 238deg,
+    rgba(212, 175, 55, 0.64) 248deg,
+    transparent 260deg 284deg,
+    rgba(245, 223, 152, 0.72) 294deg,
+    transparent 306deg 328deg,
+    rgba(212, 175, 55, 0.64) 338deg,
+    transparent 350deg 360deg
+  );
+  -webkit-mask-image: radial-gradient(circle, black 35%, transparent 72%);
+  mask-image: radial-gradient(circle, black 35%, transparent 72%);
+  animation: triptych-rays-spin 10s linear infinite;
+}
+
 /* Reduced motion compliance */
 @media (prefers-reduced-motion: reduce) {
   html {
