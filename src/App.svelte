@@ -6,6 +6,7 @@
   import QuestionsDeck from './lib/components/QuestionsDeck.svelte';
   import Triptych3DViewer from './lib/components/Triptych3DViewer.svelte';
   import TriptychSections from './lib/components/TriptychSections.svelte';
+  import WelcomeMailboxSection from './lib/components/WelcomeMailboxSection.svelte';
 
   type FaceView = 'todas' | 'cara1' | 'cara2' | 'cara3';
 
@@ -199,8 +200,13 @@
     </div>
 
     <!-- SECTION 6: INVITACIÓN, UBICACIÓN Y TARJETA DE PRESENTACIÓN DIGITAL -->
-    <div class="pt-20 sm:pt-28">
+    <div class="py-20 sm:py-28">
       <InvitationSection onNotify={showToast} />
+    </div>
+
+    <!-- SECTION 7: BUZÓN DE BIENVENIDA Y SERVICIO -->
+    <div class="border-t border-[#D4AF37]/15 bg-[#071224]/45 pt-20 sm:pt-28">
+      <WelcomeMailboxSection onNotify={showToast} />
     </div>
   </main>
 

@@ -48,6 +48,7 @@ export const NAV_ANCHORS: NavAnchor[] = [
   { id: 'preguntas', shortLabel: 'Preguntas', fullLabel: '4. Preguntas sin Filtro' },
   { id: 'mito-realidad', shortLabel: 'Mito o Realidad', fullLabel: '5. Mito o Realidad' },
   { id: 'visitanos', shortLabel: 'Visítanos', fullLabel: '6. Visítanos' },
+  { id: 'buzon', shortLabel: 'Buzón', fullLabel: '7. Buzón de Servicio' },
 ];
 
 export const PILLARS: PillarItem[] = [

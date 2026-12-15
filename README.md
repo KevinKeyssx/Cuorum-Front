@@ -36,6 +36,7 @@ Permite a visitantes y vecinos explorar de forma visual e interactiva qué es el
   - Descarga de recordatorio de calendario dominical (`.ics`).
   - Compartir el tríptico digital mediante Web Share API o portapapeles.
 - **Tarjeta de Presentación Digital 3D**: tarjeta interactiva con volteo anverso/reverso, descarga de tarjeta de contacto (`.vcf`) y copia rápida de dirección.
+- **Buzón de Bienvenida y Servicio**: formulario confidencial con checkboxes de servicio, validación y envío directo por correo vía **Web3Forms** (0 kB de librerías adicionales).
 - **Diseño 100% Responsivo y Accesible**: soporte para `prefers-reduced-motion`, navegación por teclado y diseño adaptado a pantallas móviles sin desborde horizontal.
 
 ---
@@ -80,7 +81,8 @@ El proyecto fue construido sin router ni librerías pesadas para ofrecer una car
 │   │   │   ├── MitoRealidadGame.svelte
 │   │   │   ├── QuestionsDeck.svelte
 │   │   │   ├── Triptych3DViewer.svelte
-│   │   │   └── TriptychSections.svelte
+│   │   │   ├── TriptychSections.svelte
+│   │   │   └── WelcomeMailboxSection.svelte
 │   │   ├── data/
 │   │   │   ├── mitoRealidadData.ts
 │   │   │   └── tripticoData.ts
@@ -135,7 +137,8 @@ El proyecto está listo para desplegarse en **Vercel** aprovechando automáticam
    - **Framework Preset**: `Vite`
    - **Build Command**: `pnpm run build`
    - **Output Directory**: `dist`
-3. Haz clic en **Deploy**.
+3. Agrega la variable de entorno `VITE_WEB3FORMS_ACCESS_KEY` (obtenida gratis en [web3forms.com](https://web3forms.com)) en **Project Settings → Environment Variables** para activar el Buzón de Bienvenida y Servicio.
+4. Haz clic en **Deploy**.
 
 > **Nota sobre caché de imágenes**: los archivos en `/assets/*` se sirven con caché inmutable de 1 año según `vercel.json`. Si reemplazas `exterior.avif` o `interior.avif` en el futuro, renombra los archivos (por ejemplo `exterior-v2.avif`) y actualiza la ruta en `src/lib/data/tripticoData.ts` y `index.html`.
 

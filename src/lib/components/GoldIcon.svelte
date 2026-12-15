@@ -25,7 +25,10 @@
     | 'x'
     | 'sparkles'
     | 'flame'
-    | 'trophy';
+    | 'trophy'
+    | 'mail'
+    | 'send'
+    | 'lock';
 
   interface Props {
     name: IconName;
@@ -167,5 +170,14 @@
     <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22" />
     <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22" />
     <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+  {:else if name === 'mail'}
+    <rect x="3" y="5" width="18" height="14" rx="2" />
+    <path d="m3 7 9 6 9-6" />
+  {:else if name === 'send'}
+    <path d="M22 2 11 13" />
+    <path d="m22 2-7 20-4-9-9-4 20-7Z" />
+  {:else if name === 'lock'}
+    <rect x="5" y="11" width="14" height="10" rx="2" />
+    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
   {/if}
 </svg>
