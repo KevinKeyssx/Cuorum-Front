@@ -1,6 +1,7 @@
 <script lang="ts">
   import { ARTWORK_ASSETS } from '../data/tripticoData';
   import GoldIcon from './GoldIcon.svelte';
+  import TriptychLightboxModal from './TriptychLightboxModal.svelte';
 
   type FoldState = 'cerrado' | 'semi' | 'abierto';
 
@@ -73,8 +74,8 @@
     showingBack = !showingBack;
   }
 
-  function openLightbox() {
-    zoomSide = showingBack || isClosed ? 'exterior' : 'interior';
+  function openLightbox(): void {
+    zoomSide = 'exterior';
     zoomOpen = true;
   }
 
@@ -87,9 +88,9 @@
   }
 </script>
 
-<section aria-label="Visor interactivo 3D del tríptico" class="relative mx-auto max-w-6xl px-4 sm:px-6">
+<section aria-label="Visor interactivo 3D del tríptico" class="relative mx-auto w-full max-w-6xl overflow-x-clip px-4 sm:px-6">
   <!-- Interactive Control Bar -->
-  <div class="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-[#D4AF37]/20 pb-4">
+  <div class="mb-6 flex flex-wrap items-center justify-center gap-3 border-b border-[#D4AF37]/20 pb-4">
     <!-- Fold Posture Controls -->
     <div
       class="flex flex-wrap items-center gap-1.5 rounded-lg border border-[#D4AF37]/25 bg-[#0F2342]/90 p-1"
@@ -124,34 +125,6 @@
         Desplegado
       </button>
     </div>
-
-    <!-- Front / Back Flip + Zoom Controls -->
-    <div class="flex flex-wrap items-center gap-2">
-      <button
-        type="button"
-        onclick={toggleBackSide}
-        class="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-lg border border-[#D4AF37]/50 bg-[#132C50] px-4 py-2 text-xs font-medium text-[#E5C158] whitespace-nowrap transition-all duration-200 hover:border-[#E5C158] hover:bg-[#1B3B68] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C158] sm:text-sm"
-      >
-        <GoldIcon name="rotate" class="h-4 w-4" />
-        <span>
-          {#if isClosed}
-            {showingBack ? 'Ver portada (Frente)' : 'Ver parte trasera'}
-          {:else}
-            {showingBack ? 'Ver interior (3 caras)' : 'Ver parte trasera (Exterior)'}
-          {/if}
-        </span>
-      </button>
-
-      <button
-        type="button"
-        onclick={openLightbox}
-        class="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-lg border border-[#D4AF37]/25 bg-[#0F2342] px-3.5 py-2 text-xs font-medium text-[#CBD5E1] whitespace-nowrap transition-all duration-200 hover:border-[#D4AF37]/60 hover:text-[#F8FAFC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C158] sm:text-sm"
-        aria-label="Ampliar vista del tríptico ilustrado"
-      >
-        <GoldIcon name="eye" class="h-4 w-4 text-[#D4AF37]" />
-        <span class="hidden sm:inline">Ampliar arte</span>
-      </button>
-    </div>
   </div>
 
   <!-- 3D Foldable Stage -->
@@ -162,18 +135,34 @@
     role="region"
     aria-label="Escenario 3D interactivo del tríptico"
   >
+    <!-- Inviting Golden Backlights (Visible only while closed) -->
+    {#if isClosed}
+      <div
+        class="pointer-events-none absolute -inset-x-4 -inset-y-8 flex items-center justify-center [mask-image:radial-gradient(ellipse_68%_68%_at_50%_50%,black_32%,transparent_74%)] sm:-inset-y-12"
+        aria-hidden="true"
+      >
+        <div class="triptych-rays-spin absolute h-56 w-56 rounded-full opacity-95 blur-md sm:h-[460px] sm:w-[460px] sm:blur-lg lg:h-[560px] lg:w-[560px]"></div>
+        <div class="triptych-aura-pulse absolute h-44 w-32 rounded-full bg-[#E5C158]/50 blur-2xl sm:h-96 sm:w-72 sm:blur-3xl lg:h-[440px] lg:w-80"></div>
+        <div class="triptych-aura-pulse absolute h-36 w-24 rounded-full bg-[#F5DF98]/40 blur-xl sm:h-72 sm:w-56 sm:blur-2xl"></div>
+      </div>
+    {/if}
+
     <!-- Soft architectural floor shadow -->
     <div
-      class="pointer-events-none absolute bottom-3 left-1/2 h-10 -translate-x-1/2 rounded-full bg-[#040B16]/80 blur-2xl transition-all duration-700"
+      class="pointer-events-none absolute bottom-3 left-1/2 h-10 -translate-x-1/2 rounded-full bg-[#040B16]/80 blur-2xl transition-all duration-700 {isClosed
+        ? 'triptych-closed-shadow'
+        : ''}"
       style:width={isClosed ? '34%' : '86%'}
       aria-hidden="true"
     ></div>
 
-    <!-- 3-Panel Hinged Brochure Assembly -->
-    <div
-      class="preserve-3d relative aspect-[1.414/1] w-full max-w-[920px] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
-      style:transform={stageTransform}
-    >
+    <!-- Bounce Wrapper (Isolated from 3D stageTransform so tilt & flip stay intact) -->
+    <div class="preserve-3d relative flex w-full items-center justify-center {isClosed ? 'triptych-closed-bounce' : ''}">
+      <!-- 3-Panel Hinged Brochure Assembly -->
+      <div
+        class="preserve-3d relative aspect-[1.414/1] w-full max-w-[920px] transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+        style:transform={stageTransform}
+      >
       <!-- CENTER PANEL (Fixed Spine at Z = 0px) -->
       <div class="preserve-3d absolute inset-y-0 left-1/3 w-1/3">
         <!-- Interior Center Face (Nuestros 4 Pilares) -->
@@ -382,6 +371,7 @@
           {/if}
         </button>
       </div>
+      </div>
     </div>
 
     <!-- Preload/error detector for artwork resilience -->
@@ -395,8 +385,36 @@
     />
   </div>
 
+  <!-- Front / Back Flip + Zoom Controls (Bottom of Triptych) -->
+  <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5 border-t border-[#D4AF37]/20 pt-4">
+    <button
+      type="button"
+      onclick={toggleBackSide}
+      class="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-lg border border-[#D4AF37]/50 bg-[#132C50] px-4 py-2 text-xs font-medium text-[#E5C158] whitespace-nowrap transition-all duration-200 hover:border-[#E5C158] hover:bg-[#1B3B68] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C158] sm:text-sm"
+    >
+      <GoldIcon name="rotate" class="h-4 w-4 shrink-0" />
+      <span>
+        {#if isClosed}
+          {showingBack ? 'Ver portada (Frente)' : 'Ver parte trasera'}
+        {:else}
+          {showingBack ? 'Ver interior (3 caras)' : 'Ver parte trasera (Exterior)'}
+        {/if}
+      </span>
+    </button>
+
+    <button
+      type="button"
+      onclick={openLightbox}
+      class="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-lg border border-[#D4AF37]/35 bg-[#0F2342] px-4 py-2 text-xs font-medium text-[#F8FAFC] whitespace-nowrap transition-all duration-200 hover:border-[#E5C158] hover:bg-[#132C50] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E5C158] sm:text-sm"
+      aria-label="Ampliar vista del tríptico ilustrado"
+    >
+      <GoldIcon name="eye" class="h-4 w-4 shrink-0 text-[#E5C158]" />
+      <span>Ampliar arte</span>
+    </button>
+  </div>
+
   <!-- Quiet editorial caption -->
-  <div class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#CBD5E1]/80">
+  <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-[#CBD5E1]/80">
     <p>
       {#if isClosed && !showingBack}
         Portada del tríptico plegado · Toca la portada para abrirlo o usa «Ver parte trasera» para girar la contraportada.
@@ -418,56 +436,9 @@
   </div>
 </section>
 
-<!-- High-resolution Lightbox Modal for inspecting the physical artwork -->
-{#if zoomOpen}
-  <div
-    class="fixed inset-0 z-50 flex items-center justify-center bg-[#040B16]/90 p-4 backdrop-blur-md"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Vista ampliada del arte original del tríptico"
-  >
-    <div class="relative flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-[#D4AF37]/45 bg-[#0F2342] shadow-2xl">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4AF37]/25 px-4 py-3 sm:px-6">
-        <div class="flex items-center gap-2">
-          <button
-            type="button"
-            onclick={() => (zoomSide = 'exterior')}
-            class="min-h-[40px] cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm {zoomSide === 'exterior'
-              ? 'bg-[#D4AF37] text-[#0A192F] font-semibold'
-              : 'text-[#CBD5E1] hover:text-[#F8FAFC]'}"
-          >
-            Frente / Parte trasera (Exterior)
-          </button>
-          <button
-            type="button"
-            onclick={() => (zoomSide = 'interior')}
-            class="min-h-[40px] cursor-pointer rounded-md px-3 py-1.5 text-xs font-medium transition-colors sm:text-sm {zoomSide === 'interior'
-              ? 'bg-[#D4AF37] text-[#0A192F] font-semibold'
-              : 'text-[#CBD5E1] hover:text-[#F8FAFC]'}"
-          >
-            Interior (3 Caras)
-          </button>
-        </div>
-
-        <button
-          type="button"
-          onclick={() => (zoomOpen = false)}
-          class="min-h-[40px] cursor-pointer rounded-md border border-[#D4AF37]/40 px-4 py-1.5 text-xs font-medium text-[#F8FAFC] transition-colors hover:bg-[#1B3B68] sm:text-sm"
-        >
-          Cerrar
-        </button>
-      </div>
-
-      <div class="overflow-auto p-3 sm:p-5">
-        <img
-          src={zoomSide === 'exterior' ? ARTWORK_ASSETS.frontExterior : ARTWORK_ASSETS.insideInterior}
-          alt={zoomSide === 'exterior'
-            ? 'Exterior del tríptico Quórum de Élderes Barrio La Cisterna'
-            : 'Interior del tríptico Quórum de Élderes Barrio La Cisterna'}
-          referrerpolicy="no-referrer"
-          class="mx-auto max-h-[75vh] w-auto rounded-lg border border-[#D4AF37]/30 object-contain shadow-xl"
-        />
-      </div>
-    </div>
-  </div>
-{/if}
+<!-- Single-Panel Interactive Lightbox Modal -->
+<TriptychLightboxModal
+  open={zoomOpen}
+  initialSide={zoomSide}
+  onClose={() => ( zoomOpen = false )}
+/>
