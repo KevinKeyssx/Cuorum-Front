@@ -10,7 +10,7 @@
 
   let { onSelectSection }: Props = $props();
 
-  let foldState = $state<FoldState>('semi');
+  let foldState = $state<FoldState>('cerrado');
   let showingBack = $state(false);
   let zoomOpen = $state(false);
   let zoomSide = $state<'interior' | 'exterior'>('exterior');
@@ -112,7 +112,7 @@
           ? 'bg-[#D4AF37] text-[#0A192F] font-semibold shadow-sm'
           : 'text-[#CBD5E1] hover:text-[#F8FAFC]'}"
       >
-        Vista 3D en abanico
+        Abanico 3D
       </button>
       <button
         type="button"
@@ -121,7 +121,7 @@
           ? 'bg-[#D4AF37] text-[#0A192F] font-semibold shadow-sm'
           : 'text-[#CBD5E1] hover:text-[#F8FAFC]'}"
       >
-        Desplegado completo
+        Desplegado
       </button>
     </div>
 
