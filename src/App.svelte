@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { MAPS_URL, NAV_ANCHORS } from './lib/data/tripticoData';
+  import { BRAND_ASSETS, MAPS_URL, NAV_ANCHORS } from './lib/data/tripticoData';
   import GoldIcon from './lib/components/GoldIcon.svelte';
   import InvitationSection from './lib/components/InvitationSection.svelte';
   import MitoRealidadGame from './lib/components/MitoRealidadGame.svelte';
@@ -72,17 +72,27 @@
 <div class="ceremonial-backdrop min-h-screen text-[#F8FAFC]">
   <!-- Top Bar (Strict 3-Zone Contract, compact 56px height <= 15% mobile sticky cap) -->
   <header class="sticky top-0 z-40 border-b border-[#D4AF37]/20 bg-[#0A192F]/90 backdrop-blur-md">
-    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-8 px-4 sm:px-6">
-      <!-- Zone 1: Single-line Brand Wordmark -->
+    <div class="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6 lg:gap-8">
+      <!-- Zone 1: Single-line Brand Wordmark + Logo -->
       <a
         href="#inicio"
         onclick={(e) => {
           e.preventDefault();
           scrollToTop();
         }}
-        class="font-display text-base font-semibold tracking-wider text-[#E5C158] whitespace-nowrap shrink-0 sm:text-lg"
+        class="inline-flex min-w-0 items-center gap-2.5 shrink-0"
       >
-        Quórum de Élderes
+        <img
+          src={BRAND_ASSETS.logo}
+          alt="Logo Quórum de Élderes Barrio La Cisterna"
+          width="36"
+          height="36"
+          decoding="async"
+          class="h-8 w-8 shrink-0 sm:h-11 sm:w-11"
+        />
+        <span class="font-display text-sm font-semibold tracking-wider text-[#E5C158] whitespace-nowrap sm:text-lg">
+          Quórum de Élderes
+        </span>
       </a>
 
       <!-- Zone 2: 5 concise single-line text navigation links -->
@@ -126,6 +136,25 @@
     <!-- A. HERO SECTION -->
     <section class="relative overflow-hidden pt-10 pb-10 sm:pt-14 sm:pb-12">
       <div class="mx-auto max-w-6xl px-4 text-center sm:px-6">
+        <!-- Brand Emblem -->
+        <div class="mx-auto mb-5 flex justify-center">
+          <div class="relative inline-flex items-center justify-center">
+            <div
+              class="pointer-events-none absolute inset-4 rounded-full bg-[#D4AF37]/30 blur-2xl"
+              aria-hidden="true"
+            ></div>
+            <img
+              src={BRAND_ASSETS.logo}
+              alt="Emblema Quórum de Élderes Barrio La Cisterna"
+              width="288"
+              height="288"
+              fetchpriority="high"
+              decoding="async"
+              class="relative h-52 w-52 rounded-full object-contain [filter:drop-shadow(0_14px_24px_rgba(4,10,22,0.7))_drop-shadow(0_0_22px_rgba(212,175,55,0.4))] sm:h-96 sm:w-96"
+            />
+          </div>
+        </div>
+
         <!-- Ceremonial Kicker (Zero-Pill discipline: clean unboxed typography with gold hairlines) -->
         <div class="mx-auto flex items-center justify-center gap-3 text-[11px] font-semibold tracking-[0.22em] text-[#E5C158] sm:text-xs">
           <span class="hidden h-px w-10 bg-gradient-to-r from-transparent to-[#D4AF37]/70 sm:block" aria-hidden="true"></span>
@@ -213,6 +242,18 @@
   <!-- G. OFFICIAL FOOTER -->
   <footer class="border-t border-[#D4AF37]/25 bg-[#071224]/85 py-10">
     <div class="mx-auto max-w-6xl px-4 text-center sm:px-6">
+      <div class="mx-auto mb-4 flex justify-center">
+        <img
+          src={BRAND_ASSETS.logo}
+          alt="Logo Quórum de Élderes Barrio La Cisterna"
+          width="56"
+          height="56"
+          loading="lazy"
+          decoding="async"
+          class="h-44 w-44 rounded-full object-contain drop-shadow-[0_6px_18px_rgba(212,175,55,0.22)]"
+        />
+      </div>
+
       <div class="mx-auto mb-4 flex max-w-[180px] items-center justify-center gap-2.5" aria-hidden="true">
         <div class="h-px flex-1 bg-gradient-to-r from-transparent to-[#D4AF37]/55"></div>
         <div class="h-1.5 w-1.5 rotate-45 border border-[#D4AF37]/80"></div>
