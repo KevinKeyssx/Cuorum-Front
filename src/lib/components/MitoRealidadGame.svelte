@@ -151,7 +151,7 @@
   }
 </script>
 
-<section id="mito-realidad" class="scroll-mt-24 mx-auto w-full max-w-6xl overflow-x-clip px-4 sm:px-6">
+<section class="mx-auto w-full max-w-6xl overflow-x-clip px-4 sm:px-6">
   <!-- Header -->
   <div class="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
     <div class="min-w-0">

@@ -78,7 +78,7 @@
   }
 </script>
 
-<section id="preguntas" class="scroll-mt-24 mx-auto max-w-6xl px-4 sm:px-6">
+<section class="mx-auto w-full max-w-6xl px-4 sm:px-6">
   <!-- Header & Mode Switcher -->
   <div class="mb-8 flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
     <div>

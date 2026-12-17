@@ -34,7 +34,7 @@
   }
 </script>
 
-<section id="visitanos" class="scroll-mt-24 mx-auto w-full max-w-6xl overflow-x-clip px-4 sm:px-6">
+<section class="mx-auto w-full max-w-6xl overflow-x-clip px-4 sm:px-6">
   <div class="mb-8">
     <p class="text-xs font-medium tracking-[0.2em] text-[#E5C158]/90 uppercase">
       Reverso del Tríptico · Barrio La Cisterna

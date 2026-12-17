@@ -161,7 +161,7 @@
   }
 </script>
 
-<section id="buzon" class="scroll-mt-24 mx-auto w-full max-w-6xl overflow-x-clip px-4 sm:px-6">
+<section class="mx-auto w-full max-w-6xl overflow-x-clip px-4 sm:px-6">
   <div class="mx-auto max-w-3xl">
     <!-- Section Heading -->
     <div class="mb-8 text-center">
